@@ -68,7 +68,6 @@
             align-items: center;
         }
 
-        /* খামের ভাঁজ (Flap) */
         .envelope-flap {
             position: absolute;
             top: 0;
@@ -95,7 +94,6 @@
             pointer-events: none;
         }
 
-        /* সোনালি সিলমোহর (Wax Seal) */
         .wax-seal {
             position: relative;
             z-index: 3;
@@ -271,9 +269,10 @@
 
         .reply-screen h2 {
             font-family: 'Noto Serif Bengali', serif;
-            font-size: 24px;
+            font-size: 22px;
             color: #fde68a;
             margin-bottom: 12px;
+            line-height: 1.45;
         }
 
         .reply-screen p {
@@ -340,10 +339,10 @@
         </div>
 
         <div class="reply-screen" id="yesSection">
-            <h2>ধন্যবাদ, অথৈ ❤️</h2>
+            <h2>আমি জানতাম তুমি ‘না’ করতে পারবে না! 😜😂❤️</h2>
             <div class="divider"></div>
             <p>
-                যাক, অনেক দ্বিধা-দ্বন্দ্ব আর ‘না’ বাটন ধরার ব্যর্থ চেষ্টার পর অবশেষে রাজি হলে! কথা দিচ্ছি, নতুন বছরটা এবং সামনের প্রতিটি দিন তোমাকে এভাবেই হাসিখুশি আর ভালো রাখার চেষ্টা করবো।
+                ধন্যবাদ অথৈ! 🙈 অনেক দ্বিধা-দ্বন্দ্ব আর ‘না’ বাটন ধরার ব্যর্থ চেষ্টার পর অবশেষে রাজি হলে! কথা দিচ্ছি, নতুন বছরটা এবং সামনের প্রতিটি দিন তোমাকে এভাবেই হাসিখুশি আর ভালো রাখার চেষ্টা করবো। ❤️✨
             </p>
             <div class="heart-icon">♥</div>
         </div>
@@ -438,13 +437,11 @@
 
         for (let i = 0; i < 50; i++) particles.push(new Particle());
 
-        // খাম খোলার অ্যানিমেশন
         function openEnvelope() {
             const envStage = document.getElementById('envelopeStage');
             const card = document.getElementById('letterCard');
             envStage.classList.add('opened');
 
-            // খাম খোলার সময় হালকা সোনালি ঝিলিক
             for (let i = 0; i < 20; i++) {
                 burstHearts.push(new BurstHeart(width / 2, height / 2));
             }
@@ -459,7 +456,6 @@
             }, 450);
         }
 
-        // 'না' বাটন দৌড়ানোর লজিক
         const noBtn = document.getElementById('noBtn');
         const yesBtn = document.getElementById('yesBtn');
         const teaseHint = document.getElementById('teaseHint');
@@ -467,10 +463,10 @@
 
         const funnyNoTexts = [
             "ধরতে পারবে না 😜",
-            "আবার চেষ্টা করো!",
-            "উঁহু, পারলে না তো!",
+            "আবার চেষ্টা করো! 😂",
+            "উঁহু, পারলে না তো! 🙈",
             "কনফিউজড? হ্যাঁ বলো 🥺",
-            "আমি কিন্তু পালাচ্ছি!",
+            "আমি কিন্তু পালাচ্ছি! 🏃‍♂️💨",
             "একটাই অপশন বাকি ❤️"
         ];
         let runCount = 0;
@@ -491,7 +487,7 @@
             }
 
             noBtn.innerText = funnyNoTexts[runCount % funnyNoTexts.length];
-            teaseHint.innerText = "কী হলো, ‘না’ বাটনটা ধরতে পারলে না তো! 🙈";
+            teaseHint.innerText = "কী হলো, ‘না’ বাটনটা ধরতে পারলে না তো! 😂🙈";
             runCount++;
 
             if (yesScale < 1.32) {
@@ -524,13 +520,13 @@
             if (yesStage === 0) {
                 yesStage = 1;
                 questionText.innerText = "সত্যি বলছো তো অথৈ? আরেকবার ভেবে দেখো, পরে কিন্তু আর পিছু হটা যাবে না! 🤔";
-                teaseHint.innerText = "তাড়াহুড়ো করো না, মন থেকে ভেবে চাপ দাও...";
+                teaseHint.innerText = "তাড়াহুড়ো করো না, মন থেকে ভেবে চাপ দাও... 😉";
                 yesBtn.innerText = "হ্যাঁ, একদম নিশ্চিত ❤️";
                 noBtn.innerText = "ভুল করে চাপ পড়েছে 😅";
             } else if (yesStage === 1) {
                 yesStage = 2;
                 questionText.innerText = "একদম ফাইনাল? তাহলে কি ধরে নেব তুমি আমারই হলে? 🙈✨";
-                teaseHint.innerText = "আর মাত্র এক ক্লিক বাকি...";
+                teaseHint.innerText = "আর মাত্র এক ক্লিক বাকি... 😜";
                 yesBtn.innerText = "হ্যাঁ, ফাইনাল! 💖";
             } else {
                 sayYes();
