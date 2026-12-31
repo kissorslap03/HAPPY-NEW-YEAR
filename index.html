@@ -104,7 +104,7 @@
             font-size: 15.5px;
             line-height: 1.75;
             color: #e5e7eb;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             font-weight: 400;
         }
 
@@ -117,9 +117,19 @@
             font-size: 17px;
             font-weight: 600;
             color: #fcd34d;
-            margin-top: 16px;
-            margin-bottom: 22px;
+            margin-top: 14px;
+            margin-bottom: 10px;
             line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .tease-hint {
+            font-size: 13.5px;
+            color: #fda4af;
+            min-height: 22px;
+            margin-bottom: 18px;
+            font-style: italic;
+            transition: opacity 0.3s ease;
         }
 
         .actions {
@@ -133,8 +143,8 @@
             background: #e11d48;
             color: #ffffff;
             border: none;
-            padding: 11px 26px;
-            font-size: 15.5px;
+            padding: 11px 24px;
+            font-size: 15px;
             font-weight: 500;
             font-family: 'Hind Siliguri', sans-serif;
             border-radius: 10px;
@@ -222,12 +232,13 @@
                 <p>নতুন বছরের শুরুতে কোনো সাজানো কথা নয়, শুধু মন থেকে একটা কথাই বলতে চাই—তোমার সাথে কথা বললে বা তোমাকে দেখলে দিনটা অন্যরকম ভালো লাগে।</p>
             </div>
 
-            <div class="question-line">
+            <div class="question-line" id="questionText">
                 এই নতুন বছরে এবং সামনের প্রতিটি দিনে আমার পাশে থাকবে, অথৈ?
             </div>
+            <div class="tease-hint" id="teaseHint">ভেবেচিন্তে উত্তর দিও কিন্তু... 😉</div>
 
             <div class="actions">
-                <button class="btn-yes" id="yesBtn" onclick="sayYes()">হ্যাঁ, থাকবো</button>
+                <button class="btn-yes" id="yesBtn" onclick="handleYesClick()">হ্যাঁ, থাকবো</button>
                 <button class="btn-no" id="noBtn">না</button>
             </div>
         </div>
@@ -235,7 +246,7 @@
         <div class="reply-screen" id="yesSection">
             <h2>ধন্যবাদ, অথৈ ❤️</h2>
             <p>
-                নতুন বছরটা এর চেয়ে সুন্দরভাবে আর শুরু হতে পারতো না। কথা দিচ্ছি, সবসময় তোমার পাশে থাকবো এবং তোমাকে ভালো রাখার চেষ্টা করবো।
+                যাক, অনেক দ্বিধা-দ্বন্দ্বের পর অবশেষে রাজি হলে! কথা দিচ্ছি, নতুন বছরটা এবং সামনের প্রতিটি দিন তোমাকে এভাবেই হাসিখুশি আর ভালো রাখার চেষ্টা করবো।
             </p>
             <div class="heart-icon">♥</div>
         </div>
@@ -302,13 +313,16 @@
 
         const noBtn = document.getElementById('noBtn');
         const yesBtn = document.getElementById('yesBtn');
-        const funnyTexts = [
+        const teaseHint = document.getElementById('teaseHint');
+        const questionText = document.getElementById('questionText');
+
+        const funnyNoTexts = [
             "ধরতে পারবে না 😜",
             "আবার চেষ্টা করো!",
-            "উঁহু, হচ্ছে না!",
-            "ওদিকে না, হ্যাঁ বলো 🥺",
+            "উঁহু, ওটা কাজ করবে না!",
+            "কনফিউজড? হ্যাঁ বলো 🥺",
             "আমি কিন্তু পালাচ্ছি!",
-            "হ্যাঁ বাটনে চাপ দাও ❤️"
+            "একটাই অপশন বাকি ❤️"
         ];
         let runCount = 0;
         let yesScale = 1;
@@ -324,10 +338,11 @@
                 noBtn.style.zIndex = '999';
             }
 
-            noBtn.innerText = funnyTexts[runCount % funnyTexts.length];
+            noBtn.innerText = funnyNoTexts[runCount % funnyNoTexts.length];
+            teaseHint.innerText = "‘না’ বলার অপশনটা আজ ছুটিতে আছে! 🙈";
             runCount++;
 
-            if (yesScale < 1.35) {
+            if (yesScale < 1.3) {
                 yesScale += 0.05;
                 yesBtn.style.transform = `scale(${yesScale})`;
             }
@@ -347,6 +362,25 @@
         noBtn.addEventListener('mouseover', runAway);
         noBtn.addEventListener('touchstart', runAway, { passive: false });
         noBtn.addEventListener('click', runAway);
+
+        // 'হ্যাঁ' বাটনে কনফিউশন টুইস্ট লজিক
+        let yesStage = 0;
+        function handleYesClick() {
+            if (yesStage === 0) {
+                yesStage = 1;
+                questionText.innerText = "সত্যি বলছো তো অথৈ? আরেকবার ভেবে দেখো, পরে কিন্তু আর পিছু হটা যাবে না! 🤔";
+                teaseHint.innerText = "তাড়াহুড়ো করো না, মন থেকে ভেবে চাপ দাও...";
+                yesBtn.innerText = "হ্যাঁ, একদম নিশ্চিত ❤️";
+                noBtn.innerText = "ভুল করে চাপ পড়েছে 😅";
+            } else if (yesStage === 1) {
+                yesStage = 2;
+                questionText.innerText = "একদম ফাইনাল? তাহলে কি ধরে নেব তুমি আমারই হলে? 🙈✨";
+                teaseHint.innerText = "আর মাত্র এক ক্লিক বাকি...";
+                yesBtn.innerText = "হ্যাঁ, ফাইনাল! 💖";
+            } else {
+                sayYes();
+            }
+        }
 
         function sayYes() {
             accepted = true;
