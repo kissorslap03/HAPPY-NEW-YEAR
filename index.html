@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>অথৈ, তোমার জন্য একটি চিঠি ✨</title>
+    <title>সামিয়া দোস্ত, তোমার জন্য ✨</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
@@ -16,7 +16,7 @@
 
         body {
             font-family: 'Hind Siliguri', sans-serif;
-            background: radial-gradient(circle at 50% 20%, #241023 0%, #110b1d 55%, #07050f 100%);
+            background: radial-gradient(circle at 50% 20%, #0f2942 0%, #091526 55%, #040812 100%);
             color: #f8fafc;
             min-height: 100vh;
             overflow: hidden;
@@ -37,7 +37,7 @@
             pointer-events: none;
         }
 
-        /* ধাপ ১: রাজকীয় খাম (Envelope) */
+        /* ধাপ ১: ফ্রেন্ডশিপ সারপ্রাইজ খাম */
         .envelope-stage {
             position: relative;
             z-index: 5;
@@ -58,10 +58,10 @@
             position: relative;
             width: 310px;
             height: 205px;
-            background: linear-gradient(145deg, #2d162c, #1a0d1c);
-            border: 1.5px solid rgba(253, 230, 138, 0.45);
+            background: linear-gradient(145deg, #13385c, #0a1d33);
+            border: 1.5px solid rgba(56, 189, 248, 0.5);
             border-radius: 16px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75), 0 0 35px rgba(244, 63, 94, 0.22);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75), 0 0 35px rgba(56, 189, 248, 0.25);
             overflow: hidden;
             display: flex;
             justify-content: center;
@@ -76,7 +76,7 @@
             height: 0;
             border-left: 155px solid transparent;
             border-right: 155px solid transparent;
-            border-top: 112px solid rgba(253, 230, 138, 0.14);
+            border-top: 112px solid rgba(56, 189, 248, 0.16);
             transform-origin: top;
             transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
             z-index: 2;
@@ -89,8 +89,8 @@
         .envelope-lines {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top right, rgba(253,230,138,0.06) 49.5%, rgba(253,230,138,0.25) 50%, transparent 50.5%),
-                        linear-gradient(to top left, rgba(253,230,138,0.06) 49.5%, rgba(253,230,138,0.25) 50%, transparent 50.5%);
+            background: linear-gradient(to top right, rgba(56,189,248,0.06) 49.5%, rgba(56,189,248,0.28) 50%, transparent 50.5%),
+                        linear-gradient(to top left, rgba(56,189,248,0.06) 49.5%, rgba(56,189,248,0.28) 50%, transparent 50.5%);
             pointer-events: none;
         }
 
@@ -100,14 +100,13 @@
             width: 66px;
             height: 66px;
             border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #fb7185, #be123c 70%, #881337 100%);
-            border: 2px solid #fde68a;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 20px rgba(251, 113, 133, 0.55);
+            background: radial-gradient(circle at 30% 30%, #38bdf8, #0284c7 70%, #0369a1 100%);
+            border: 2px solid #fde047;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 22px rgba(56, 189, 248, 0.6);
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 26px;
-            color: #fde68a;
+            font-size: 28px;
             animation: sealPulse 2s infinite;
         }
 
@@ -124,35 +123,35 @@
         .envelope-label h3 {
             font-family: 'Noto Serif Bengali', serif;
             font-size: 20px;
-            color: #fde68a;
+            color: #fde047;
             margin-bottom: 6px;
             letter-spacing: 0.5px;
         }
 
         .envelope-label span {
             font-size: 13.5px;
-            color: #cbd5e1;
+            color: #e0f2fe;
             background: rgba(255, 255, 255, 0.08);
             padding: 5px 14px;
             border-radius: 50px;
-            border: 1px solid rgba(253, 230, 138, 0.25);
+            border: 1px solid rgba(56, 189, 248, 0.35);
             display: inline-block;
         }
 
-        /* ধাপ ২: মূল চিঠি (Letter Card) */
+        /* ধাপ ২: মূল ফ্রেন্ডশিপ কার্ড */
         .letter-card {
             display: none;
             position: relative;
             z-index: 4;
             width: 100%;
             max-width: 410px;
-            background: linear-gradient(165deg, rgba(36, 19, 38, 0.85), rgba(17, 13, 29, 0.92));
+            background: linear-gradient(165deg, rgba(15, 38, 64, 0.88), rgba(8, 18, 34, 0.94));
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(253, 230, 138, 0.32);
+            border: 1px solid rgba(56, 189, 248, 0.35);
             border-radius: 24px;
             padding: 30px 26px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(253, 230, 138, 0.12);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(56, 189, 248, 0.15);
             animation: letterRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
@@ -163,18 +162,18 @@
 
         .top-ornament {
             text-align: center;
-            color: #fde68a;
+            color: #38bdf8;
             font-size: 13px;
             letter-spacing: 2px;
             margin-bottom: 10px;
-            opacity: 0.85;
+            font-weight: 600;
         }
 
         .recipient {
             font-family: 'Noto Serif Bengali', serif;
-            font-size: 25px;
+            font-size: 24px;
             font-weight: 700;
-            background: linear-gradient(to right, #fde68a, #fda4af, #fde68a);
+            background: linear-gradient(to right, #fde047, #7dd3fc, #fde047);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 16px;
@@ -185,7 +184,7 @@
             height: 1px;
             width: 60%;
             margin: 0 auto 18px auto;
-            background: linear-gradient(to right, transparent, rgba(253, 230, 138, 0.45), transparent);
+            background: linear-gradient(to right, transparent, rgba(56, 189, 248, 0.5), transparent);
         }
 
         .message-body {
@@ -200,8 +199,8 @@
         }
 
         .question-box {
-            background: rgba(255, 255, 255, 0.04);
-            border-left: 3px solid #fb7185;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid #fde047;
             padding: 12px 14px;
             border-radius: 0 12px 12px 0;
             margin-bottom: 12px;
@@ -211,13 +210,13 @@
             font-family: 'Noto Serif Bengali', serif;
             font-size: 17px;
             font-weight: 600;
-            color: #fde68a;
+            color: #fde047;
             line-height: 1.55;
         }
 
         .tease-hint {
             font-size: 13.5px;
-            color: #fda4af;
+            color: #7dd3fc;
             min-height: 22px;
             margin-bottom: 18px;
             font-weight: 500;
@@ -231,17 +230,17 @@
         }
 
         .btn-yes {
-            background: linear-gradient(135deg, #f43f5e, #be123c);
+            background: linear-gradient(135deg, #0284c7, #0369a1);
             color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 12px 26px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 12px 24px;
             font-size: 15.5px;
             font-weight: 600;
             font-family: 'Hind Siliguri', sans-serif;
             border-radius: 12px;
             cursor: pointer;
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
-            box-shadow: 0 8px 22px rgba(244, 63, 94, 0.45);
+            box-shadow: 0 8px 22px rgba(2, 132, 199, 0.45);
             z-index: 10;
         }
 
@@ -270,7 +269,7 @@
         .reply-screen h2 {
             font-family: 'Noto Serif Bengali', serif;
             font-size: 22px;
-            color: #fde68a;
+            color: #fde047;
             margin-bottom: 12px;
             line-height: 1.45;
         }
@@ -281,17 +280,16 @@
             color: #f1f5f9;
         }
 
-        .heart-icon {
+        .fun-icon {
             display: inline-block;
-            color: #fb7185;
             margin-top: 16px;
-            font-size: 28px;
-            animation: softBeat 1.3s infinite;
+            font-size: 32px;
+            animation: bounceFun 1.2s infinite;
         }
 
-        @keyframes softBeat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.25); }
+        @keyframes bounceFun {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
         }
     </style>
 </head>
@@ -304,47 +302,47 @@
         <div class="envelope-box">
             <div class="envelope-flap"></div>
             <div class="envelope-lines"></div>
-            <div class="wax-seal">♥</div>
+            <div class="wax-seal">🤝</div>
         </div>
         <div class="envelope-label">
-            <h3>প্রিয় অথৈ আক্তার-এর জন্য</h3>
-            <span>খামটি খুলতে এখানে ট্যাপ করো ✨</span>
+            <h3>প্রিয় দোস্ত সামিয়া আক্তার-এর জন্য</h3>
+            <span>সারপ্রাইজটি খুলতে এখানে ট্যাপ করো ✨</span>
         </div>
     </div>
 
     <!-- ধাপ ২: ভেতরের মূল চিঠি -->
     <div class="letter-card" id="letterCard">
         <div id="askSection">
-            <div class="top-ornament">✦ শুভ নববর্ষ ২০২৭ ✦</div>
-            <div class="recipient">প্রিয় অথৈ আক্তার,</div>
+            <div class="top-ornament">✦ হ্যাপি নিউ ইয়ার ২০২৭ ✦</div>
+            <div class="recipient">প্রিয় দোস্ত সামিয়া আক্তার,</div>
             <div class="divider"></div>
             
             <div class="message-body">
-                <p>বছর বদলায়, সময়ও নিজের মতো করে এগিয়ে যায়। কিন্তু কিছু মানুষ জীবনে এলে সবকিছু হঠাৎ করেই ভীষণ সুন্দর হয়ে ওঠে—তুমি ঠিক তেমনই একজন।</p>
-                <p>নতুন বছরের শুরুতে কোনো সাজানো কথা নয়, শুধু মন থেকে একটা কথাই বলতে চাই—তোমার সাথে কথা বললে বা তোমাকে দেখলে দিনটা অন্যরকম ভালো লাগে।</p>
+                <p>বছর বদলায়, ক্যালেন্ডারও চেঞ্জ হয়, কিন্তু তোমার মতো পাগল আর দারুণ একটা বন্ধু পাওয়া সত্যিই ভাগ্যের ব্যাপার!</p>
+                <p>নতুন বছরের শুরুতে কোনো ফরমাল উইশ না—তোমার সাথে আড্ডা, হাসি-তামাশা আর ঝগড়া ছাড়া দিনগুলো একদম পানসে লাগে রে দোস্ত!</p>
             </div>
 
             <div class="question-box">
                 <div class="question-line" id="questionText">
-                    এই নতুন বছরে এবং সামনের প্রতিটি দিনে আমার পাশে থাকবে, অথৈ?
+                    এই নতুন বছরেও সারাজীবন আমার বেস্ট ফ্রেন্ড হয়ে থাকবে এবং আমাকে নিউ ইয়ার ট্রিট দেবে তো, সামিয়া? 😎
                 </div>
             </div>
 
             <div class="tease-hint" id="teaseHint">সাহস থাকলে ‘না’ বাটনটা চেপে দেখাও তো পারলে! 😜</div>
 
             <div class="actions">
-                <button class="btn-yes" id="yesBtn" onclick="handleYesClick()">হ্যাঁ, থাকবো</button>
+                <button class="btn-yes" id="yesBtn" onclick="handleYesClick()">হ্যাঁ, অবশ্যই দোস্ত!</button>
                 <button class="btn-no" id="noBtn">না</button>
             </div>
         </div>
 
         <div class="reply-screen" id="yesSection">
-            <h2>আমি জানতাম তুমি ‘না’ করতে পারবে না! 😜😂❤️</h2>
+            <h2>আমি জানতাম তুমি ‘না’ করতে পারবে না! 😜😂🤝</h2>
             <div class="divider"></div>
             <p>
-                ধন্যবাদ অথৈ! 🙈 অনেক দ্বিধা-দ্বন্দ্ব আর ‘না’ বাটন ধরার ব্যর্থ চেষ্টার পর অবশেষে রাজি হলে! কথা দিচ্ছি, নতুন বছরটা এবং সামনের প্রতিটি দিন তোমাকে এভাবেই হাসিখুশি আর ভালো রাখার চেষ্টা করবো। ❤️✨
+                ধন্যবাদ দোস্ত সামিয়া! 😎 অনেক চেষ্টা করেও ‘না’ বাটন ধরতে পারলে না তো! স্ক্রিনশট রেখে দিলাম—নতুন বছরের ট্রিটটা কিন্তু এবার আর মাফ নেই! হ্যাপি নিউ ইয়ার ২০২৭ দোস্ত! 🎉🍕
             </p>
-            <div class="heart-icon">♥</div>
+            <div class="fun-icon">🥳</div>
         </div>
     </div>
 
@@ -360,7 +358,7 @@
         });
 
         let particles = [];
-        let burstHearts = [];
+        let burstItems = [];
         let accepted = false;
 
         class Particle {
@@ -374,7 +372,7 @@
                 this.size = Math.random() * 2.2 + 0.8;
                 this.speedY = Math.random() * 0.55 + 0.2;
                 this.alpha = Math.random() * 0.55 + 0.2;
-                this.isHeart = false;
+                this.isStar = false;
             }
             update() {
                 this.y -= this.speedY;
@@ -382,20 +380,20 @@
                 if (this.y < -15) {
                     this.reset();
                     if (accepted && Math.random() > 0.45) {
-                        this.isHeart = true;
-                        this.size = Math.random() * 11 + 10;
+                        this.isStar = true;
+                        this.size = Math.random() * 12 + 10;
                     }
                 }
             }
             draw() {
                 ctx.save();
                 ctx.globalAlpha = this.alpha;
-                if (this.isHeart) {
-                    ctx.fillStyle = '#fb7185';
+                if (this.isStar) {
+                    ctx.fillStyle = '#fde047';
                     ctx.font = `${this.size}px sans-serif`;
-                    ctx.fillText('♥', this.x, this.y);
+                    ctx.fillText('★', this.x, this.y);
                 } else {
-                    ctx.fillStyle = '#fde68a';
+                    ctx.fillStyle = '#7dd3fc';
                     ctx.beginPath();
                     ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                     ctx.fill();
@@ -404,7 +402,7 @@
             }
         }
 
-        class BurstHeart {
+        class BurstItem {
             constructor(x, y) {
                 this.x = x;
                 this.y = y;
@@ -414,8 +412,8 @@
                 this.vy = Math.sin(angle) * speed;
                 this.alpha = 1;
                 this.decay = Math.random() * 0.014 + 0.01;
-                this.size = Math.random() * 13 + 10;
-                this.color = ['#fb7185', '#fde68a', '#f43f5e', '#ffffff'][Math.floor(Math.random() * 4)];
+                this.size = Math.random() * 14 + 12;
+                this.symbol = ['🎉', '✨', '🤝', '⭐', '🥳'][Math.floor(Math.random() * 5)];
             }
             update() {
                 this.vx *= 0.96;
@@ -428,9 +426,8 @@
             draw() {
                 ctx.save();
                 ctx.globalAlpha = this.alpha;
-                ctx.fillStyle = this.color;
                 ctx.font = `${this.size}px sans-serif`;
-                ctx.fillText('♥', this.x, this.y);
+                ctx.fillText(this.symbol, this.x, this.y);
                 ctx.restore();
             }
         }
@@ -443,7 +440,7 @@
             envStage.classList.add('opened');
 
             for (let i = 0; i < 20; i++) {
-                burstHearts.push(new BurstHeart(width / 2, height / 2));
+                burstItems.push(new BurstItem(width / 2, height / 2));
             }
 
             setTimeout(() => {
@@ -463,11 +460,11 @@
 
         const funnyNoTexts = [
             "ধরতে পারবে না 😜",
-            "আবার চেষ্টা করো! 😂",
+            "ট্রিট না দিয়ে কই যাবে! 😂",
             "উঁহু, পারলে না তো! 🙈",
-            "কনফিউজড? হ্যাঁ বলো 🥺",
+            "কনফিউজড? হ্যাঁ চাপো দোস্ত 🥺",
             "আমি কিন্তু পালাচ্ছি! 🏃‍♂️💨",
-            "একটাই অপশন বাকি ❤️"
+            "ট্রিট কনফার্ম করো 😎"
         ];
         let runCount = 0;
         let yesScale = 1;
@@ -487,7 +484,7 @@
             }
 
             noBtn.innerText = funnyNoTexts[runCount % funnyNoTexts.length];
-            teaseHint.innerText = "কী হলো, ‘না’ বাটনটা ধরতে পারলে না তো! 😂🙈";
+            teaseHint.innerText = "কী রে দোস্ত, ‘না’ বাটনটা ধরতে পারলে না তো! 😂🙈";
             runCount++;
 
             if (yesScale < 1.32) {
@@ -519,15 +516,15 @@
         function handleYesClick() {
             if (yesStage === 0) {
                 yesStage = 1;
-                questionText.innerText = "সত্যি বলছো তো অথৈ? আরেকবার ভেবে দেখো, পরে কিন্তু আর পিছু হটা যাবে না! 🤔";
-                teaseHint.innerText = "তাড়াহুড়ো করো না, মন থেকে ভেবে চাপ দাও... 😉";
-                yesBtn.innerText = "হ্যাঁ, একদম নিশ্চিত ❤️";
+                questionText.innerText = "সত্যি বলছো তো সামিয়া? ট্রিট দেওয়ার কথা থেকে কিন্তু পরে আর পিছু হটা যাবে না! 🤔🍕";
+                teaseHint.innerText = "তাড়াহুড়ো করো না, পকেট বুঝে চাপ দাও... 😉";
+                yesBtn.innerText = "হ্যাঁ, ট্রিট কনফার্ম 😎";
                 noBtn.innerText = "ভুল করে চাপ পড়েছে 😅";
             } else if (yesStage === 1) {
                 yesStage = 2;
-                questionText.innerText = "একদম ফাইনাল? তাহলে কি ধরে নেব তুমি আমারই হলে? 🙈✨";
-                teaseHint.innerText = "আর মাত্র এক ক্লিক বাকি... 😜";
-                yesBtn.innerText = "হ্যাঁ, ফাইনাল! 💖";
+                questionText.innerText = "একদম ফাইনাল? তাহলে কি ধরে নেব এই বছরের সেরা ট্রিটটা তোমার কাছ থেকেই পাচ্ছি? 😂✨";
+                teaseHint.innerText = "আর মাত্র এক ক্লিক বাকি দোস্ত... 😜";
+                yesBtn.innerText = "হ্যাঁ, ফাইনাল! 🎉";
             } else {
                 sayYes();
             }
@@ -544,15 +541,15 @@
                     const bx = Math.random() * (width * 0.6) + width * 0.2;
                     const by = Math.random() * (height * 0.4) + height * 0.2;
                     for (let i = 0; i < 32; i++) {
-                        burstHearts.push(new BurstHeart(bx, by));
+                        burstItems.push(new BurstItem(bx, by));
                     }
                 }, b * 320);
             }
 
             particles.forEach((p, idx) => {
                 if (idx % 2 === 0) {
-                    p.isHeart = true;
-                    p.size = Math.random() * 11 + 10;
+                    p.isStar = true;
+                    p.size = Math.random() * 12 + 10;
                     p.speedY = Math.random() * 0.9 + 0.4;
                 }
             });
@@ -564,10 +561,10 @@
                 p.update();
                 p.draw();
             });
-            for (let i = burstHearts.length - 1; i >= 0; i--) {
-                burstHearts[i].update();
-                burstHearts[i].draw();
-                if (burstHearts[i].alpha <= 0) burstHearts.splice(i, 1);
+            for (let i = burstItems.length - 1; i >= 0; i--) {
+                burstItems[i].update();
+                burstItems[i].draw();
+                if (burstItems[i].alpha <= 0) burstItems.splice(i, 1);
             }
             requestAnimationFrame(animate);
         }
