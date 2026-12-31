@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>অথৈ, তোমার জন্য ✨</title>
+    <title>অথৈ, তোমার জন্য একটি চিঠি ✨</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
@@ -16,126 +16,196 @@
 
         body {
             font-family: 'Hind Siliguri', sans-serif;
-            background: #0b0f19;
-            color: #f3f4f6;
+            background: radial-gradient(circle at 50% 20%, #241023 0%, #110b1d 55%, #07050f 100%);
+            color: #f8fafc;
             min-height: 100vh;
             overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 18px;
             user-select: none;
             -webkit-user-select: none;
-            position: relative;
-        }
-
-        /* নরম অরোরা ব্যাকগ্রাউন্ড অ্যানিমেশন */
-        .aurora-bg {
-            position: fixed;
-            inset: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 30% 30%, rgba(225, 29, 72, 0.16), transparent 40%),
-                        radial-gradient(circle at 70% 60%, rgba(251, 191, 36, 0.12), transparent 45%),
-                        radial-gradient(circle at 50% 80%, rgba(99, 102, 241, 0.15), transparent 50%);
-            animation: auroraMove 14s ease-in-out infinite alternate;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        @keyframes auroraMove {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            100% { transform: translate(-5%, 5%) rotate(8deg); }
         }
 
         canvas {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             z-index: 1;
             pointer-events: none;
         }
 
-        .letter-card {
+        /* ধাপ ১: রাজকীয় খাম (Envelope) */
+        .envelope-stage {
             position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 400px;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(253, 230, 138, 0.22);
-            border-radius: 24px;
-            padding: 32px 26px;
-            text-align: left;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.03);
-            animation: cardEntrance 1.1s cubic-bezier(0.22, 1, 0.36, 1), cardFloat 5s ease-in-out infinite 1.1s;
-        }
-
-        @keyframes cardEntrance {
-            from { opacity: 0; transform: translateY(25px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        @keyframes cardFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-
-        .emblem-wrapper {
+            z-index: 5;
             display: flex;
-            justify-content: center;
-            margin-bottom: 16px;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            animation: floatEnvelope 3.5s ease-in-out infinite;
+            transition: opacity 0.6s ease, transform 0.6s ease;
         }
 
-        .glow-circle {
-            width: 82px;
-            height: 82px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(253, 230, 138, 0.18) 0%, rgba(225, 29, 72, 0.1) 100%);
-            border: 1.5px solid rgba(253, 230, 138, 0.55);
+        @keyframes floatEnvelope {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .envelope-box {
+            position: relative;
+            width: 310px;
+            height: 205px;
+            background: linear-gradient(145deg, #2d162c, #1a0d1c);
+            border: 1.5px solid rgba(253, 230, 138, 0.45);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75), 0 0 35px rgba(244, 63, 94, 0.22);
+            overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 0 25px rgba(253, 230, 138, 0.25);
-            animation: pulseGlow 2.8s ease-in-out infinite;
         }
 
-        @keyframes pulseGlow {
-            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(253, 230, 138, 0.2); }
-            50% { transform: scale(1.08); box-shadow: 0 0 35px rgba(251, 113, 133, 0.45); }
+        /* খামের ভাঁজ (Flap) */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 155px solid transparent;
+            border-right: 155px solid transparent;
+            border-top: 112px solid rgba(253, 230, 138, 0.14);
+            transform-origin: top;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
         }
 
-        .date-label {
-            font-size: 13px;
-            color: #9ca3af;
-            letter-spacing: 0.5px;
-            margin-bottom: 8px;
-            display: block;
+        .envelope-stage.opened .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-lines {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top right, rgba(253,230,138,0.06) 49.5%, rgba(253,230,138,0.25) 50%, transparent 50.5%),
+                        linear-gradient(to top left, rgba(253,230,138,0.06) 49.5%, rgba(253,230,138,0.25) 50%, transparent 50.5%);
+            pointer-events: none;
+        }
+
+        /* সোনালি সিলমোহর (Wax Seal) */
+        .wax-seal {
+            position: relative;
+            z-index: 3;
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fb7185, #be123c 70%, #881337 100%);
+            border: 2px solid #fde68a;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 20px rgba(251, 113, 133, 0.55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            color: #fde68a;
+            animation: sealPulse 2s infinite;
+        }
+
+        @keyframes sealPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .envelope-label {
+            margin-top: 20px;
             text-align: center;
+        }
+
+        .envelope-label h3 {
+            font-family: 'Noto Serif Bengali', serif;
+            font-size: 20px;
+            color: #fde68a;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .envelope-label span {
+            font-size: 13.5px;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 5px 14px;
+            border-radius: 50px;
+            border: 1px solid rgba(253, 230, 138, 0.25);
+            display: inline-block;
+        }
+
+        /* ধাপ ২: মূল চিঠি (Letter Card) */
+        .letter-card {
+            display: none;
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            max-width: 410px;
+            background: linear-gradient(165deg, rgba(36, 19, 38, 0.85), rgba(17, 13, 29, 0.92));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(253, 230, 138, 0.32);
+            border-radius: 24px;
+            padding: 30px 26px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(253, 230, 138, 0.12);
+            animation: letterRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes letterRise {
+            0% { opacity: 0; transform: translateY(45px) scale(0.92); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .top-ornament {
+            text-align: center;
+            color: #fde68a;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            opacity: 0.85;
         }
 
         .recipient {
             font-family: 'Noto Serif Bengali', serif;
-            font-size: 24px;
-            font-weight: 600;
-            color: #fde68a;
+            font-size: 25px;
+            font-weight: 700;
+            background: linear-gradient(to right, #fde68a, #fda4af, #fde68a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             margin-bottom: 16px;
             text-align: center;
-            text-shadow: 0 2px 10px rgba(253, 230, 138, 0.25);
+        }
+
+        .divider {
+            height: 1px;
+            width: 60%;
+            margin: 0 auto 18px auto;
+            background: linear-gradient(to right, transparent, rgba(253, 230, 138, 0.45), transparent);
         }
 
         .message-body {
             font-size: 15.5px;
-            line-height: 1.75;
-            color: #e5e7eb;
+            line-height: 1.8;
+            color: #f1f5f9;
             margin-bottom: 18px;
-            font-weight: 400;
         }
 
         .message-body p {
+            margin-bottom: 12px;
+        }
+
+        .question-box {
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 3px solid #fb7185;
+            padding: 12px 14px;
+            border-radius: 0 12px 12px 0;
             margin-bottom: 12px;
         }
 
@@ -143,18 +213,15 @@
             font-family: 'Noto Serif Bengali', serif;
             font-size: 17px;
             font-weight: 600;
-            color: #fcd34d;
-            margin-top: 14px;
-            margin-bottom: 10px;
-            line-height: 1.6;
-            transition: all 0.3s ease;
+            color: #fde68a;
+            line-height: 1.55;
         }
 
         .tease-hint {
-            font-size: 14px;
+            font-size: 13.5px;
             color: #fda4af;
             min-height: 22px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             font-weight: 500;
         }
 
@@ -166,35 +233,31 @@
         }
 
         .btn-yes {
-            background: linear-gradient(135deg, #e11d48, #be123c);
+            background: linear-gradient(135deg, #f43f5e, #be123c);
             color: #ffffff;
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
             padding: 12px 26px;
             font-size: 15.5px;
-            font-weight: 500;
+            font-weight: 600;
             font-family: 'Hind Siliguri', sans-serif;
             border-radius: 12px;
             cursor: pointer;
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
-            box-shadow: 0 6px 18px rgba(225, 29, 72, 0.4);
+            box-shadow: 0 8px 22px rgba(244, 63, 94, 0.45);
             z-index: 10;
         }
 
-        .btn-yes:hover {
-            box-shadow: 0 8px 25px rgba(225, 29, 72, 0.65);
-        }
-
-        /* 'না' বাটনের স্টাইল ও মসৃণ দৌড়ানোর ট্রানজিশন */
         .btn-no {
-            background: rgba(30, 27, 46, 0.95);
-            color: #f3f4f6;
-            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.25);
             padding: 11px 22px;
             font-size: 15px;
             font-family: 'Hind Siliguri', sans-serif;
             border-radius: 12px;
             cursor: pointer;
             white-space: nowrap;
+            backdrop-filter: blur(8px);
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
             transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
         }
@@ -202,34 +265,29 @@
         .reply-screen {
             display: none;
             text-align: center;
-            padding: 12px 5px;
-            animation: popReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        @keyframes popReveal {
-            from { opacity: 0; transform: scale(0.88); }
-            to { opacity: 1; transform: scale(1); }
+            padding: 14px 4px;
+            animation: letterRise 0.8s ease;
         }
 
         .reply-screen h2 {
             font-family: 'Noto Serif Bengali', serif;
-            font-size: 23px;
+            font-size: 24px;
             color: #fde68a;
             margin-bottom: 12px;
         }
 
         .reply-screen p {
             font-size: 16px;
-            line-height: 1.75;
-            color: #e5e7eb;
+            line-height: 1.8;
+            color: #f1f5f9;
         }
 
         .heart-icon {
             display: inline-block;
             color: #fb7185;
             margin-top: 16px;
-            font-size: 26px;
-            animation: softBeat 1.4s infinite;
+            font-size: 28px;
+            animation: softBeat 1.3s infinite;
         }
 
         @keyframes softBeat {
@@ -240,33 +298,42 @@
 </head>
 <body>
 
-    <div class="aurora-bg"></div>
-    <canvas id="starCanvas"></canvas>
+    <canvas id="magicCanvas"></canvas>
 
-    <div class="letter-card" id="letterCard">
-        <div class="emblem-wrapper">
-            <div class="glow-circle">
-                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="rgba(251, 113, 133, 0.3)"/>
-                </svg>
-            </div>
+    <!-- ধাপ ১: খাম যা ক্লিক করলে খুলবে -->
+    <div class="envelope-stage" id="envelopeStage" onclick="openEnvelope()">
+        <div class="envelope-box">
+            <div class="envelope-flap"></div>
+            <div class="envelope-lines"></div>
+            <div class="wax-seal">♥</div>
         </div>
+        <div class="envelope-label">
+            <h3>প্রিয় অথৈ আক্তার-এর জন্য</h3>
+            <span>খামটি খুলতে এখানে ট্যাপ করো ✨</span>
+        </div>
+    </div>
 
+    <!-- ধাপ ২: ভেতরের মূল চিঠি -->
+    <div class="letter-card" id="letterCard">
         <div id="askSection">
-            <span class="date-label">নববর্ষ ২০২৭ • তোমার জন্য একটি ছোট্ট চিঠি</span>
+            <div class="top-ornament">✦ শুভ নববর্ষ ২০২৭ ✦</div>
             <div class="recipient">প্রিয় অথৈ আক্তার,</div>
+            <div class="divider"></div>
             
             <div class="message-body">
                 <p>বছর বদলায়, সময়ও নিজের মতো করে এগিয়ে যায়। কিন্তু কিছু মানুষ জীবনে এলে সবকিছু হঠাৎ করেই ভীষণ সুন্দর হয়ে ওঠে—তুমি ঠিক তেমনই একজন।</p>
                 <p>নতুন বছরের শুরুতে কোনো সাজানো কথা নয়, শুধু মন থেকে একটা কথাই বলতে চাই—তোমার সাথে কথা বললে বা তোমাকে দেখলে দিনটা অন্যরকম ভালো লাগে।</p>
             </div>
 
-            <div class="question-line" id="questionText">
-                এই নতুন বছরে এবং সামনের প্রতিটি দিনে আমার পাশে থাকবে, অথৈ?
+            <div class="question-box">
+                <div class="question-line" id="questionText">
+                    এই নতুন বছরে এবং সামনের প্রতিটি দিনে আমার পাশে থাকবে, অথৈ?
+                </div>
             </div>
+
             <div class="tease-hint" id="teaseHint">সাহস থাকলে ‘না’ বাটনটা চেপে দেখাও তো পারলে! 😜</div>
 
-            <div class="actions" id="btnContainer">
+            <div class="actions">
                 <button class="btn-yes" id="yesBtn" onclick="handleYesClick()">হ্যাঁ, থাকবো</button>
                 <button class="btn-no" id="noBtn">না</button>
             </div>
@@ -274,6 +341,7 @@
 
         <div class="reply-screen" id="yesSection">
             <h2>ধন্যবাদ, অথৈ ❤️</h2>
+            <div class="divider"></div>
             <p>
                 যাক, অনেক দ্বিধা-দ্বন্দ্ব আর ‘না’ বাটন ধরার ব্যর্থ চেষ্টার পর অবশেষে রাজি হলে! কথা দিচ্ছি, নতুন বছরটা এবং সামনের প্রতিটি দিন তোমাকে এভাবেই হাসিখুশি আর ভালো রাখার চেষ্টা করবো।
             </p>
@@ -282,7 +350,7 @@
     </div>
 
     <script>
-        const canvas = document.getElementById('starCanvas');
+        const canvas = document.getElementById('magicCanvas');
         const ctx = canvas.getContext('2d');
         let width = canvas.width = window.innerWidth;
         let height = canvas.height = window.innerHeight;
@@ -294,10 +362,8 @@
 
         let particles = [];
         let burstHearts = [];
-        let shootingStars = [];
         let accepted = false;
 
-        // ভাসমান তারা ও হৃদয়
         class Particle {
             constructor() {
                 this.reset();
@@ -307,18 +373,18 @@
                 this.x = Math.random() * width;
                 this.y = height + 10;
                 this.size = Math.random() * 2.2 + 0.8;
-                this.speedY = Math.random() * 0.5 + 0.2;
-                this.alpha = Math.random() * 0.5 + 0.25;
+                this.speedY = Math.random() * 0.55 + 0.2;
+                this.alpha = Math.random() * 0.55 + 0.2;
                 this.isHeart = false;
             }
             update() {
                 this.y -= this.speedY;
-                this.x += Math.sin(this.y * 0.015) * 0.3;
+                this.x += Math.sin(this.y * 0.015) * 0.35;
                 if (this.y < -15) {
                     this.reset();
-                    if (accepted && Math.random() > 0.5) {
+                    if (accepted && Math.random() > 0.45) {
                         this.isHeart = true;
-                        this.size = Math.random() * 10 + 10;
+                        this.size = Math.random() * 11 + 10;
                     }
                 }
             }
@@ -339,62 +405,23 @@
             }
         }
 
-        // খসে পড়া তারা (Shooting Star)
-        class ShootingStar {
-            constructor() {
-                this.reset();
-            }
-            reset() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * (height * 0.4);
-                this.len = Math.random() * 60 + 30;
-                this.speed = Math.random() * 6 + 4;
-                this.alpha = 0;
-                this.active = false;
-            }
-            trigger() {
-                this.reset();
-                this.alpha = 0.8;
-                this.active = true;
-            }
-            update() {
-                if (!this.active) return;
-                this.x -= this.speed;
-                this.y += this.speed * 0.6;
-                this.alpha -= 0.015;
-                if (this.alpha <= 0) this.active = false;
-            }
-            draw() {
-                if (!this.active) return;
-                ctx.save();
-                ctx.strokeStyle = `rgba(253, 230, 138, ${this.alpha})`;
-                ctx.lineWidth = 1.5;
-                ctx.beginPath();
-                ctx.moveTo(this.x, this.y);
-                ctx.lineTo(this.x + this.len, this.y - this.len * 0.6);
-                ctx.stroke();
-                ctx.restore();
-            }
-        }
-
-        // 'হ্যাঁ' বলার পর আতশবাজির হার্ট
         class BurstHeart {
             constructor(x, y) {
                 this.x = x;
                 this.y = y;
                 const angle = Math.random() * Math.PI * 2;
-                const speed = Math.random() * 6 + 2;
+                const speed = Math.random() * 6.5 + 2;
                 this.vx = Math.cos(angle) * speed;
                 this.vy = Math.sin(angle) * speed;
                 this.alpha = 1;
-                this.decay = Math.random() * 0.015 + 0.01;
-                this.size = Math.random() * 12 + 10;
+                this.decay = Math.random() * 0.014 + 0.01;
+                this.size = Math.random() * 13 + 10;
                 this.color = ['#fb7185', '#fde68a', '#f43f5e', '#ffffff'][Math.floor(Math.random() * 4)];
             }
             update() {
                 this.vx *= 0.96;
                 this.vy *= 0.96;
-                this.vy += 0.06;
+                this.vy += 0.05;
                 this.x += this.vx;
                 this.y += this.vy;
                 this.alpha -= this.decay;
@@ -409,11 +436,30 @@
             }
         }
 
-        for (let i = 0; i < 45; i++) particles.push(new Particle());
-        const star = new ShootingStar();
-        setInterval(() => { if (!star.active) star.trigger(); }, 4500);
+        for (let i = 0; i < 50; i++) particles.push(new Particle());
 
-        // 'না' বাটন দৌড়ানোর ফিক্সড লজিক
+        // খাম খোলার অ্যানিমেশন
+        function openEnvelope() {
+            const envStage = document.getElementById('envelopeStage');
+            const card = document.getElementById('letterCard');
+            envStage.classList.add('opened');
+
+            // খাম খোলার সময় হালকা সোনালি ঝিলিক
+            for (let i = 0; i < 20; i++) {
+                burstHearts.push(new BurstHeart(width / 2, height / 2));
+            }
+
+            setTimeout(() => {
+                envStage.style.opacity = '0';
+                envStage.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    envStage.style.display = 'none';
+                    card.style.display = 'block';
+                }, 400);
+            }, 450);
+        }
+
+        // 'না' বাটন দৌড়ানোর লজিক
         const noBtn = document.getElementById('noBtn');
         const yesBtn = document.getElementById('yesBtn');
         const teaseHint = document.getElementById('teaseHint');
@@ -434,7 +480,6 @@
         function dodgeNoButton(e) {
             if (e && e.cancelable) e.preventDefault();
 
-            // প্রথমবার বাটনটিকে কার্ডের ভেতর থেকে বের করে সরাসরি body-তে নিয়ে আসা (যাতে পুরো স্ক্রিনে দৌড়াতে পারে)
             if (!isDetached) {
                 const rect = noBtn.getBoundingClientRect();
                 document.body.appendChild(noBtn);
@@ -469,7 +514,6 @@
             }, 15);
         }
 
-        // কম্পিউটার মাউস ও মোবাইল টাচ—উভয়ের জন্য ইভেন্ট
         noBtn.addEventListener('pointerenter', dodgeNoButton);
         noBtn.addEventListener('mouseover', dodgeNoButton);
         noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
@@ -499,21 +543,20 @@
             noBtn.style.display = 'none';
             document.getElementById('yesSection').style.display = 'block';
 
-            // হার্ট আতশবাজি ফোটানো
-            for (let b = 0; b < 4; b++) {
+            for (let b = 0; b < 5; b++) {
                 setTimeout(() => {
                     const bx = Math.random() * (width * 0.6) + width * 0.2;
                     const by = Math.random() * (height * 0.4) + height * 0.2;
-                    for (let i = 0; i < 30; i++) {
+                    for (let i = 0; i < 32; i++) {
                         burstHearts.push(new BurstHeart(bx, by));
                     }
-                }, b * 350);
+                }, b * 320);
             }
 
             particles.forEach((p, idx) => {
                 if (idx % 2 === 0) {
                     p.isHeart = true;
-                    p.size = Math.random() * 10 + 10;
+                    p.size = Math.random() * 11 + 10;
                     p.speedY = Math.random() * 0.9 + 0.4;
                 }
             });
@@ -521,20 +564,15 @@
 
         function animate() {
             ctx.clearRect(0, 0, width, height);
-            star.update();
-            star.draw();
-
             particles.forEach(p => {
                 p.update();
                 p.draw();
             });
-
             for (let i = burstHearts.length - 1; i >= 0; i--) {
                 burstHearts[i].update();
                 burstHearts[i].draw();
                 if (burstHearts[i].alpha <= 0) burstHearts.splice(i, 1);
             }
-
             requestAnimationFrame(animate);
         }
 
