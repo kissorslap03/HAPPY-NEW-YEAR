@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অথৈ, তোমার জন্য ✨</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(160deg, #0f172a 0%, #1e1b2e 50%, #111827 100%);
+            color: #f3f4f6;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            user-select: none;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .letter-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 22px;
+            padding: 32px 26px;
+            text-align: left;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+            animation: fadeUp 1.2s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .emblem-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .glow-circle {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(253, 230, 138, 0.15) 0%, rgba(225, 29, 72, 0.08) 100%);
+            border: 1.5px solid rgba(253, 230, 138, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 25px rgba(253, 230, 138, 0.2);
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(253, 230, 138, 0.2); }
+            50% { transform: scale(1.06); box-shadow: 0 0 32px rgba(251, 113, 133, 0.35); }
+        }
+
+        .date-label {
+            font-size: 13px;
+            color: #9ca3af;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: block;
+            text-align: center;
+        }
+
+        .recipient {
+            font-family: 'Noto Serif Bengali', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #fde68a;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .message-body {
+            font-size: 15.5px;
+            line-height: 1.75;
+            color: #e5e7eb;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .message-body p {
+            margin-bottom: 12px;
+        }
+
+        .question-line {
+            font-family: 'Noto Serif Bengali', serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: #fcd34d;
+            margin-top: 16px;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 46px;
+        }
+
+        .btn-yes {
+            background: #e11d48;
+            color: #ffffff;
+            border: none;
+            padding: 11px 26px;
+            font-size: 15.5px;
+            font-weight: 500;
+            font-family: 'Hind Siliguri', sans-serif;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+            z-index: 10;
+        }
+
+        .btn-yes:hover {
+            background: #be123c;
+        }
+
+        .btn-no {
+            background: rgba(30, 27, 46, 0.92);
+            color: #e5e7eb;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 10px 22px;
+            font-size: 15px;
+            font-family: 'Hind Siliguri', sans-serif;
+            border-radius: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: left 0.32s cubic-bezier(0.25, 1, 0.5, 1), top 0.32s cubic-bezier(0.25, 1, 0.5, 1), transform 0.2s ease;
+        }
+
+        .reply-screen {
+            display: none;
+            text-align: center;
+            padding: 10px 5px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .reply-screen h2 {
+            font-family: 'Noto Serif Bengali', serif;
+            font-size: 22px;
+            color: #fde68a;
+            margin-bottom: 12px;
+        }
+
+        .reply-screen p {
+            font-size: 16px;
+            line-height: 1.75;
+            color: #e5e7eb;
+        }
+
+        .heart-icon {
+            display: inline-block;
+            color: #fb7185;
+            margin-top: 14px;
+            font-size: 22px;
+            animation: softBeat 1.6s infinite;
+        }
+
+        @keyframes softBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.18); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="starCanvas"></canvas>
+
+    <div class="letter-card">
+        <div class="emblem-wrapper">
+            <div class="glow-circle">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="rgba(251, 113, 133, 0.25)"/>
+                </svg>
+            </div>
+        </div>
+
+        <div id="askSection">
+            <span class="date-label">নববর্ষ ২০২৭ • তোমার জন্য একটি ছোট্ট চিঠি</span>
+            <div class="recipient">প্রিয় অথৈ আক্তার,</div>
+            
+            <div class="message-body">
+                <p>বছর বদলায়, সময়ও নিজের মতো করে এগিয়ে যায়। কিন্তু কিছু মানুষ জীবনে এলে সবকিছু হঠাৎ করেই ভীষণ সুন্দর হয়ে ওঠে—তুমি ঠিক তেমনই একজন।</p>
+                <p>নতুন বছরের শুরুতে কোনো সাজানো কথা নয়, শুধু মন থেকে একটা কথাই বলতে চাই—তোমার সাথে কথা বললে বা তোমাকে দেখলে দিনটা অন্যরকম ভালো লাগে।</p>
+            </div>
+
+            <div class="question-line">
+                এই নতুন বছরে এবং সামনের প্রতিটি দিনে আমার পাশে থাকবে, অথৈ?
+            </div>
+
+            <div class="actions">
+                <button class="btn-yes" id="yesBtn" onclick="sayYes()">হ্যাঁ, থাকবো</button>
+                <button class="btn-no" id="noBtn">না</button>
+            </div>
+        </div>
+
+        <div class="reply-screen" id="yesSection">
+            <h2>ধন্যবাদ, অথৈ ❤️</h2>
+            <p>
+                নতুন বছরটা এর চেয়ে সুন্দরভাবে আর শুরু হতে পারতো না। কথা দিচ্ছি, সবসময় তোমার পাশে থাকবো এবং তোমাকে ভালো রাখার চেষ্টা করবো।
+            </p>
+            <div class="heart-icon">♥</div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('starCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        let particles = [];
+        let accepted = false;
+
+        class Particle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * canvas.height;
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 10;
+                this.size = Math.random() * 2 + 0.8;
+                this.speedY = Math.random() * 0.4 + 0.15;
+                this.alpha = Math.random() * 0.5 + 0.2;
+                this.isHeart = false;
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += Math.sin(this.y * 0.015) * 0.25;
+                if (this.y < -15) {
+                    this.reset();
+                    if (accepted && Math.random() > 0.6) {
+                        this.isHeart = true;
+                        this.size = Math.random() * 8 + 8;
+                    }
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                if (this.isHeart) {
+                    ctx.fillStyle = '#fb7185';
+                    ctx.font = `${this.size}px sans-serif`;
+                    ctx.fillText('♥', this.x, this.y);
+                } else {
+                    ctx.fillStyle = '#fde68a';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 45; i++) {
+            particles.push(new Particle());
+        }
+
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const funnyTexts = [
+            "ধরতে পারবে না 😜",
+            "আবার চেষ্টা করো!",
+            "উঁহু, হচ্ছে না!",
+            "ওদিকে না, হ্যাঁ বলো 🥺",
+            "আমি কিন্তু পালাচ্ছি!",
+            "হ্যাঁ বাটনে চাপ দাও ❤️"
+        ];
+        let runCount = 0;
+        let yesScale = 1;
+
+        function runAway(e) {
+            if (e) e.preventDefault();
+            
+            if (noBtn.style.position !== 'fixed') {
+                const rect = noBtn.getBoundingClientRect();
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = rect.left + 'px';
+                noBtn.style.top = rect.top + 'px';
+                noBtn.style.zIndex = '999';
+            }
+
+            noBtn.innerText = funnyTexts[runCount % funnyTexts.length];
+            runCount++;
+
+            if (yesScale < 1.35) {
+                yesScale += 0.05;
+                yesBtn.style.transform = `scale(${yesScale})`;
+            }
+
+            requestAnimationFrame(() => {
+                const padding = 20;
+                const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+                const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+                const newX = Math.max(padding, Math.floor(Math.random() * maxX));
+                const newY = Math.max(padding, Math.floor(Math.random() * maxY));
+                
+                noBtn.style.left = newX + 'px';
+                noBtn.style.top = newY + 'px';
+            });
+        }
+
+        noBtn.addEventListener('mouseover', runAway);
+        noBtn.addEventListener('touchstart', runAway, { passive: false });
+        noBtn.addEventListener('click', runAway);
+
+        function sayYes() {
+            accepted = true;
+            document.getElementById('askSection').style.display = 'none';
+            noBtn.style.display = 'none';
+            document.getElementById('yesSection').style.display = 'block';
+
+            particles.forEach((p, idx) => {
+                if (idx % 2 === 0) {
+                    p.isHeart = true;
+                    p.size = Math.random() * 9 + 9;
+                    p.speedY = Math.random() * 0.8 + 0.4;
+                }
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
